@@ -45,6 +45,7 @@ variable "snapstart" {
     versions_to_keep = optional(number, 3)
   })
   default     = {}
+  nullable    = false
   description = <<EOF
 Configures Lambda SnapStart, which reduces cold start times.
 AWS initializes the function once per deploy, snapshots it, and resumes from that snapshot on a cold start.
