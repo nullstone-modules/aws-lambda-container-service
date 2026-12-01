@@ -50,6 +50,8 @@ AWS initializes the function once per deploy, takes a snapshot, and resumes from
   Each deploy publishes a new version, waits for AWS to snapshot it, then moves the alias. Deploys take longer as a result.
 - **Old versions are removed.** A deploy keeps the newest `snapstart.versions_to_keep` versions (default 3). AWS charges for each stored snapshot and for each restore.
 - **Initialization runs once, not per cold start.** Anything unique or short-lived created during initialization (random seeds, connections, temporary credentials) is shared by every environment restored from the snapshot. Create those in the handler or in an after-restore hook.
+- **Turning it on or off briefly interrupts triggers.** Each trigger and ingress is re-pointed at the alias (or back), so plan the change for a quiet period.
+  With the `aws-lambda-api-gateway` capability, the API itself is recreated during that apply; the URL stays the same, but requests fail until the apply finishes.
 - SnapStart cannot be combined with provisioned concurrency, EFS, or more than 512 MB of ephemeral storage.
 
 ## Logs
