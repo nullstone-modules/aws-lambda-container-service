@@ -7,11 +7,11 @@ locals {
   // When enabled, triggers invoke this alias and each deploy moves it to a newly published version.
   // The name is fixed so `app_metadata` can build alias ARNs without depending on the function (see app.tf).
   live_alias_name    = "live"
-  function_qualifier = var.snap_start ? local.live_alias_name : null
+  function_qualifier = var.snapstart.enabled ? local.live_alias_name : null
 }
 
 resource "aws_lambda_alias" "live" {
-  count = var.snap_start ? 1 : 0
+  count = var.snapstart.enabled ? 1 : 0
 
   name          = local.live_alias_name
   description   = "The version receiving traffic. Moved by Nullstone on each deploy."
@@ -32,10 +32,10 @@ resource "aws_lambda_function" "this" {
   image_uri                      = local.effective_image_uri
   reserved_concurrent_executions = var.reserved_concurrency
   kms_key_arn                    = module.scaffold.kms_key.arn
-  publish                        = var.snap_start
+  publish                        = var.snapstart.enabled
 
   dynamic "snap_start" {
-    for_each = var.snap_start ? [1] : []
+    for_each = var.snapstart.enabled ? [1] : []
 
     content {
       apply_on = "PublishedVersions"
