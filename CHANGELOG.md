@@ -1,3 +1,10 @@
+# 0.11.0 (Dec 01, 2026)
+* Added `snapstart` variable to configure Lambda SnapStart.
+  * `enabled` (default `false`): when on, the module publishes versions, creates a `live` alias, and points every trigger and ingress at the alias.
+  * `versions_to_keep` (default `3`): how many published versions a deploy keeps.
+* Added `lambda_alias` and `lambda_versions_to_keep` outputs. When `lambda_alias` is set, a deploy publishes a new version, waits for it to be ready, and moves the alias to it.
+* With `snapstart` left at its default, existing apps see no resource changes.
+
 # 0.10.1 (Nov 17, 2026)
 * Added Lambda SnapStart opt-in label to the bootstrap image.
 
