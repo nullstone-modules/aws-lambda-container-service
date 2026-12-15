@@ -1,3 +1,7 @@
+# 0.12.0 (Unreleased)
+* Event sources from capabilities can now set batching window, parallelization, retry limit, record age, batch splitting, partial batch responses, and a failure destination.
+* Existing SQS and Kafka triggers see no resource changes.
+
 # 0.11.0 (Dec 01, 2026)
 * Added `snapstart` variable to configure Lambda SnapStart.
   * `enabled` (default `false`): when on, the module publishes versions, creates a `live` alias, and points every trigger and ingress at the alias.
